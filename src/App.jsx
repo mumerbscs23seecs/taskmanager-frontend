@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const API = 'https://taskmanager-production-1971.up.railway.app';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
@@ -499,7 +499,7 @@ export default function App() {
                   )}
                 </div>
                 <span className="task-title">{t.title}</span>
-                <button className="btn-delete" onClick={() => deleteTask(t.id)}>
+                <button className="btn-delete" onClick={e => { e.stopPropagation(); deleteTask(t.id); }}>
                   <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
                     <path d="M3 3L12 12M12 3L3 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
